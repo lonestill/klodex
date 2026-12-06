@@ -67,7 +67,7 @@ log_ok "Веб-интерфейс скомпилирован в web-ui/dist"
 
 # 3. Compile standalone Mach-O binary via Bun
 log_step "[2/5]" "Сборка нативного бинарника Klodex (${ARCH})..."
-bun build --compile --minify src/index.ts --outfile "$APP_DIR/Contents/MacOS/klodex" > /dev/null
+bun build --compile --minify --external chromium-bidi src/index.ts --outfile "$APP_DIR/Contents/MacOS/klodex" > /dev/null
 chmod +x "$APP_DIR/Contents/MacOS/klodex"
 log_ok "Нативный Mach-O бинарник создан: Contents/MacOS/klodex"
 
